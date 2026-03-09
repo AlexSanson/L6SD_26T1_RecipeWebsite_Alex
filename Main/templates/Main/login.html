@@ -1,0 +1,33 @@
+{% extends "Main/base.html" %}
+
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-2">Login</h1>
+          <p class="text-secondary">Please enter your credentials to log in.</p>
+
+          <form method="post" class="d-grid gap-3">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+
+            <div>
+              <label for="id_email" class="form-label">Email</label>
+              <input id="id_email" name="email" type="email" class="form-control" value="{{ form.email.value|default:'' }}" required>
+              {{ form.email.errors }}
+            </div>
+
+            <div>
+              <label for="id_password" class="form-label">Password</label>
+              <input id="id_password" name="password" type="password" class="form-control" required>
+              {{ form.password.errors }}
+            </div>
+
+            <button type="submit" class="btn btn-primary">Login</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

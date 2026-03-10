@@ -4,7 +4,12 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
 
-class EmailAuthenticationForm(forms.Form):
+def NotUsed(email):
+    if User.objects.filter(email__iexact=email).exists():
+        raise forms.ValidationError("An account with this email already exists.")
+
+
+class LoginForm(forms.Form):
     email = forms.EmailField(required=True)
     password = forms.CharField(widget=forms.PasswordInput, required=True)
 
@@ -13,9 +18,6 @@ class EmailAuthenticationForm(forms.Form):
         self.request = request
         self.user_cache = None
 
-    def clean_email(self):
-        return self.cleaned_data["email"].strip().lower()
-
     def clean(self):
         cleaned_data = super().clean()
         email = cleaned_data.get("email")
@@ -23,6 +25,8 @@ class EmailAuthenticationForm(forms.Form):
 
         if not email or not password:
             return cleaned_data
+
+        email = email.strip().lower()
 
         user_model = get_user_model()
         user = user_model.objects.filter(email__iexact=email).first()
@@ -44,20 +48,14 @@ class EmailAuthenticationForm(forms.Form):
         return self.user_cache
 
 
-class CustomUserCreationForm(UserCreationForm):
+class SignUpForm(UserCreationForm):
     first_name = forms.CharField(max_length=30, required=True)
     last_name = forms.CharField(max_length=30, required=True)
-    email = forms.EmailField(required=True)
+    email = forms.EmailField(required=True, validators=[NotUsed])
 
     class Meta(UserCreationForm.Meta):
         model = User
         fields = ("first_name", "last_name", "email", "password1", "password2")
-
-    def clean_email(self):
-        email = self.cleaned_data["email"].strip().lower()
-        if User.objects.filter(email__iexact=email).exists():
-            raise forms.ValidationError("An account with this email already exists.")
-        return email
 
     def save(self, commit=True):
         user = super().save(commit=False)

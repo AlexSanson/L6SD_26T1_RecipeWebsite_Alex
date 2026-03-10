@@ -4,7 +4,7 @@ from django.contrib.auth.decorators import login_required
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import CustomUserCreationForm, EmailAuthenticationForm
+from .forms import SignUpForm, LoginForm
 
 def index(request):
     return render(request, 'Main/index.html')
@@ -19,12 +19,12 @@ def login(request):
         return redirect("index")
 
     if request.method == "POST":
-        form = EmailAuthenticationForm(request, data=request.POST)
+        form = LoginForm(request, data=request.POST)
         if form.is_valid():
             auth_login(request, form.get_user())
             return redirect("index")
     else:
-        form = EmailAuthenticationForm()
+        form = LoginForm()
 
     return render(request, "Main/login.html", {"form": form})
 
@@ -33,13 +33,13 @@ def signup(request):
         return redirect("index")
 
     if request.method == "POST":
-        form = CustomUserCreationForm(request.POST)
+        form = SignUpForm(request.POST)
         if form.is_valid():
             user = form.save()
             auth_login(request, user)
             return redirect("index")
     else:
-        form = CustomUserCreationForm()
+        form = SignUpForm()
 
     return render(request, "Main/signup.html", {"form": form})
 

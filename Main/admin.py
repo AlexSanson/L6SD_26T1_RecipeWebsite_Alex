@@ -6,6 +6,8 @@ from django.contrib.auth.admin import UserAdmin
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
+from .models import Recipe, Review
+
 
 class EmailAdminAuthenticationForm(AdminAuthenticationForm):
 	username = forms.CharField(label="Email", max_length=254)
@@ -105,3 +107,19 @@ class EmailUserAdmin(UserAdmin):
 			obj.email = normalized_email
 			obj.username = normalized_email
 		super().save_model(request, obj, form, change)
+
+
+@admin.register(Recipe)
+class RecipeAdmin(admin.ModelAdmin):
+	list_display = ("title", "category", "uploaded")
+	search_fields = ("title", "description", "ingredients", "category")
+	list_filter = ("category", "uploaded")
+	ordering = ("-uploaded",)
+
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+	list_display = ("recipe", "user", "rating", "created_at")
+	search_fields = ("recipe__title", "user__username", "comment")
+	list_filter = ("rating", "created_at")
+	ordering = ("-created_at",)

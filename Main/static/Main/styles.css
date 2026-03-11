@@ -1,0 +1,102 @@
+.top-link {
+    color: var(--bs-light);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 9.6px 16px;
+    border-radius: 6px;
+}
+
+.top-link:hover {
+    color: var(--bs-white);
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.brand {
+    font-size: 21.6px;
+    line-height: 1;
+    padding: 0;
+}
+
+.logo {
+    height: 64px;
+    width: auto;
+    display: block;
+}
+
+.bottom-nav-bar {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.nav-links {
+    width: 100%;
+}
+
+.nav-links .nav-item {
+    flex: 1 1 0;
+}
+
+.nav-links .nav-link {
+    display: block;
+    text-align: center;
+    padding: 7.2px 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    color: var(--bs-light);
+    background-color: var(--bs-dark);
+}
+
+.nav-links .nav-link.active {
+    color: var(--bs-white);
+    background-color: var(--bs-secondary);
+}
+
+.nav-links .nav-link:hover {
+    color: var(--bs-white);
+    background-color: var(--bs-secondary);
+}
+
+.nav-links .dropdown-menu {
+    width: 100%;
+    min-width: 0;
+    margin-top: 8px;
+    padding: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    background-color: #343a40;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+}
+
+.nav-links .dropdown-item {
+    text-align: center;
+    padding: 7.2px 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    color: var(--bs-light);
+    background-color: transparent;
+}
+
+.nav-links .dropdown-item:hover,
+.nav-links .dropdown-item:focus,
+.nav-links .dropdown-item.active {
+    color: var(--bs-white);
+    background-color: var(--bs-secondary);
+}
+
+.site-footer a {
+    color: var(--bs-light);
+}
+
+.site-footer a:hover {
+    color: var(--bs-white);
+    text-decoration: underline;
+}
+
+.social-link {
+    font-size: 20.8px;
+    text-decoration: none;
+}
+
+.login-card-body {
+    min-height: 420px;
+}

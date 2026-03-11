@@ -6,6 +6,9 @@ from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import SignUpForm, LoginForm
 
+def test(request): # HTML Test view
+    return render(request, 'Main/test.html', {'items': range(100)})
+
 def index(request):
     return render(request, 'Main/index.html')
 def daily_recipes(request):
@@ -14,6 +17,12 @@ def health_recipes(request):
     return render(request, 'Main/health.html')
 def diet_recipes(request):
     return render(request, 'Main/diet.html')
+def breakfast_recipes(request):
+    return render(request, 'Main/breakfast.html')
+def lunch_recipes(request):
+    return render(request, 'Main/lunch.html')
+def dinner_recipes(request):
+    return render(request, 'Main/dinner.html')
 def login(request):
     if request.user.is_authenticated:
         return redirect("index")

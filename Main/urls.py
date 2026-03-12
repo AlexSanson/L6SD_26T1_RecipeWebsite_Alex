@@ -6,6 +6,7 @@ urlpatterns = [
     path('test/', views.test, name='test'), # HTML Test URL
 
     path('', views.index, name='index'),
+    path('results/', views.results, name='results'),
     path('daily/', views.daily_recipes, name='daily_recipes'),
     path('daily/breakfast/', views.breakfast_recipes, name='breakfast_recipes'),
     path('daily/lunch/', views.lunch_recipes, name='lunch_recipes'),

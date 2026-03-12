@@ -1,28 +1,59 @@
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
 from .forms import SignUpForm, LoginForm
+from .models import Recipe, Review
 
 def test(request): # HTML Test view
     return render(request, 'Main/test.html', {'items': range(100)})
 
 def index(request):
-    return render(request, 'Main/index.html')
+    recent_reviews = Review.objects.select_related('recipe', 'user').order_by('-created_at')[:5]
+    return render(request, 'Main/index.html', {'recent_reviews': recent_reviews})
+
+
+def results(request):
+    query = request.GET.get('q', '').strip()
+    recipes = Recipe.objects.none()
+
+    if query:
+        tokens = [token for token in query.split() if token]
+        search_filter = Q()
+
+        for token in tokens:
+            search_filter |= (
+                Q(title__icontains=token)
+                | Q(description__icontains=token)
+                | Q(ingredients__icontains=token)
+                | Q(instructions__icontains=token)
+                | Q(category__icontains=token)
+            )
+
+        if tokens:
+            recipes = Recipe.objects.filter(search_filter).order_by('-uploaded').distinct()
+
+    return render(request, 'Main/result.html', {'recipes': recipes, 'query': query})
+
+def _category_view(request, template, category):
+    recipes = Recipe.objects.filter(category__iexact=category).order_by('-uploaded')
+    return render(request, template, {'recipes': recipes})
+
 def daily_recipes(request):
-    return render(request, 'Main/daily.html')
+    return _category_view(request, 'Main/daily.html', 'daily')
 def health_recipes(request):
-    return render(request, 'Main/health.html')
+    return _category_view(request, 'Main/health.html', 'health')
 def diet_recipes(request):
-    return render(request, 'Main/diet.html')
+    return _category_view(request, 'Main/diet.html', 'diet')
 def breakfast_recipes(request):
-    return render(request, 'Main/breakfast.html')
+    return _category_view(request, 'Main/breakfast.html', 'breakfast')
 def lunch_recipes(request):
-    return render(request, 'Main/lunch.html')
+    return _category_view(request, 'Main/lunch.html', 'lunch')
 def dinner_recipes(request):
-    return render(request, 'Main/dinner.html')
+    return _category_view(request, 'Main/dinner.html', 'dinner')
 def login(request):
     if request.user.is_authenticated:
         return redirect("index")

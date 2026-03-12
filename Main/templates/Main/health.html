@@ -1,4 +1,23 @@
 {% extends "Main/base.html" %}
 {% block content %}
-<p>Health Page</p>
+<h2>Health Recipes</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+	{% for recipe in recipes %}
+	<div class="col">
+		<div class="card h-100">
+			{% if recipe.image_url %}
+			<img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;" loading="lazy">
+			{% else %}
+			<img src="https://placehold.co/800x600?text=No+Image" class="card-img-top" alt="No image available" style="height: 200px; object-fit: cover;" loading="lazy">
+			{% endif %}
+			<div class="card-body">
+				<h5 class="card-title">{{ recipe.title }}</h5>
+				<p class="card-text">{{ recipe.description }}</p>
+			</div>
+		</div>
+	</div>
+	{% empty %}
+	<p class="text-muted">No recipes yet.</p>
+	{% endfor %}
+</div>
 {% endblock %}

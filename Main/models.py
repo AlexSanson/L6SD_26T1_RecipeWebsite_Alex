@@ -2,6 +2,7 @@ from django.db import models
 
 class Recipe(models.Model):
     title = models.CharField(max_length=75)
+    image_url = models.URLField(blank=True, null=True)
     description = models.TextField()
     ingredients = models.TextField()
     instructions = models.TextField()

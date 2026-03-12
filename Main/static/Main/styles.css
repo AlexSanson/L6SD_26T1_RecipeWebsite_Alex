@@ -2,8 +2,9 @@
     color: var(--bs-light);
     text-decoration: none;
     font-weight: 500;
-    padding: 9.6px 16px;
+    padding: 8px 14px;
     border-radius: 6px;
+    line-height: 1;
 }
 
 .top-link:hover {
@@ -23,6 +24,10 @@
     display: block;
 }
 
+.top-actions .greeting {
+    margin-right: 4px;
+}
+
 .bottom-nav-bar {
     padding-top: 4px;
     padding-bottom: 4px;
@@ -39,7 +44,7 @@
 .nav-links .nav-link {
     display: block;
     text-align: center;
-    padding: 7.2px 12px;
+    padding: 8px 12px;
     font-weight: 600;
     border-radius: 6px;
     color: var(--bs-light);
@@ -93,10 +98,25 @@
 }
 
 .social-link {
-    font-size: 20.8px;
+    font-size: 20px;
     text-decoration: none;
 }
 
 .login-card-body {
     min-height: 420px;
+}
+
+@media (max-width: 576px) {
+    .logo {
+        height: 52px;
+    }
+
+    .top-link {
+        padding: 7px 10px;
+    }
+
+    .top-actions {
+        width: 100%;
+        justify-content: flex-start;
+    }
 }

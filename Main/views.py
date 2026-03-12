@@ -1,6 +1,7 @@
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
@@ -38,22 +39,29 @@ def results(request):
 
     return render(request, 'Main/result.html', {'recipes': recipes, 'query': query})
 
-def _category_view(request, template, category):
-    recipes = Recipe.objects.filter(category__iexact=category).order_by('-uploaded')
+def category_view(request, template, category):
+    recipe_list = Recipe.objects.filter(category__iexact=category).order_by('-uploaded')
+    paginator = Paginator(recipe_list, 15)
+    page_number = request.GET.get('page')
+    recipes = paginator.get_page(page_number)
     return render(request, template, {'recipes': recipes})
 
-def daily_recipes(request):
-    return _category_view(request, 'Main/daily.html', 'daily')
+def all_recipes(request):
+    recipe_list = Recipe.objects.all().order_by('-uploaded')
+    paginator = Paginator(recipe_list, 15)
+    page_number = request.GET.get('page')
+    recipes = paginator.get_page(page_number)
+    return render(request, 'Main/recipes.html', {'recipes': recipes})
 def health_recipes(request):
-    return _category_view(request, 'Main/health.html', 'health')
+    return category_view(request, 'Main/health.html', 'health')
 def diet_recipes(request):
-    return _category_view(request, 'Main/diet.html', 'diet')
+    return category_view(request, 'Main/diet.html', 'diet')
 def breakfast_recipes(request):
-    return _category_view(request, 'Main/breakfast.html', 'breakfast')
+    return category_view(request, 'Main/breakfast.html', 'breakfast')
 def lunch_recipes(request):
-    return _category_view(request, 'Main/lunch.html', 'lunch')
+    return category_view(request, 'Main/lunch.html', 'lunch')
 def dinner_recipes(request):
-    return _category_view(request, 'Main/dinner.html', 'dinner')
+    return category_view(request, 'Main/dinner.html', 'dinner')
 def login(request):
     if request.user.is_authenticated:
         return redirect("index")

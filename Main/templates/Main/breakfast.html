@@ -20,4 +20,24 @@
 	<p class="text-muted">No recipes yet.</p>
 	{% endfor %}
 </div>
+
+{% if recipes.paginator.num_pages > 1 %}
+<nav class="mt-4">
+	<ul class="pagination justify-content-center mb-0">
+		<li class="page-item {% if not recipes.has_previous %}disabled{% endif %}">
+			<a class="page-link" href="?page={% if recipes.has_previous %}{{ recipes.previous_page_number }}{% else %}1{% endif %}">Previous</a>
+		</li>
+
+		{% for num in recipes.paginator.page_range %}
+		<li class="page-item {% if recipes.number == num %}active{% endif %}">
+			<a class="page-link" href="?page={{ num }}">{{ num }}</a>
+		</li>
+		{% endfor %}
+
+		<li class="page-item {% if not recipes.has_next %}disabled{% endif %}">
+			<a class="page-link" href="?page={% if recipes.has_next %}{{ recipes.next_page_number }}{% else %}{{ recipes.paginator.num_pages }}{% endif %}">Next</a>
+		</li>
+	</ul>
+</nav>
+{% endif %}
 {% endblock %}

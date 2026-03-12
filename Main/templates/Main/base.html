@@ -15,9 +15,9 @@
             <div class="container">
                 <div class="d-flex justify-content-between align-items-center py-3 gap-3 m-0 flex-wrap">
                     <a class="navbar-brand text-light fw-semibold mb-0 brand" href="{% url 'index' %}"><img class="logo" src="{% static 'Main/media/logo.png' %}" alt="Food Pantry Logo"></a>
-                    <div class="d-flex align-items-center">
+                    <div class="d-flex align-items-center flex-wrap gap-2 top-actions">
                         {% if user.is_authenticated %}
-                            <span class="text-light">Hello, {{ user.first_name }}!</span>
+                            <span class="text-light greeting">Hello, {{ user.first_name }}!</span>
                             {% if user.is_staff %}
                                 <a class="top-link" href="/admin/">Admin</a>
                             {% endif %}
@@ -38,35 +38,36 @@
                         <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'index' %}">Home</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if '/daily/' in request.path %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Daily
+                        <a class="nav-link dropdown-toggle {% if request.path == '/recipes/breakfast/' or request.path == '/recipes/lunch/' or request.path == '/recipes/dinner/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Recipes
                         </a>
                         <ul class="dropdown-menu">
-                            <li><a class="dropdown-item {% if request.path == '/daily/breakfast/' %}active{% endif %}" href="{% url 'breakfast_recipes' %}">Breakfast</a></li>
-                            <li><a class="dropdown-item {% if request.path == '/daily/lunch/' %}active{% endif %}" href="{% url 'lunch_recipes' %}">Lunch</a></li>
-                            <li><a class="dropdown-item {% if request.path == '/daily/dinner/' %}active{% endif %}" href="{% url 'dinner_recipes' %}">Dinner</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/breakfast/' %}active{% endif %}" href="{% url 'breakfast_recipes' %}">Breakfast</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/lunch/' %}active{% endif %}" href="{% url 'lunch_recipes' %}">Lunch</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/dinner/' %}active{% endif %}" href="{% url 'dinner_recipes' %}">Dinner</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/' %}active{% endif %}" href="{% url 'recipes' %}">All Recipes</a></li>
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {% if request.path == '/health/' %}active{% endif %}" href="{% url 'health_recipes' %}">Health</a>
+                        <a class="nav-link {% if request.path == '/recipes/health/' %}active{% endif %}" href="{% url 'health_recipes' %}">Health</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {% if request.path == '/diet/' %}active{% endif %}" href="{% url 'diet_recipes' %}">Diet</a>
+                        <a class="nav-link {% if request.path == '/recipes/diet/' %}active{% endif %}" href="{% url 'diet_recipes' %}">Diet</a>
                     </li>
                 </ul>
             </div>
         </nav>
   </header>
 
-    <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+    <main class="container px-3 px-md-4 py-4 flex-grow-1">
         {% block content %}{% endblock %}
     </main>
 
-    <footer id="site-footer" class="bg-dark text-light py-3 mt-3 site-footer">
+    <footer id="site-footer" class="bg-dark text-light py-3 mt-4 site-footer">
         <div class="container">
-                    <div class="row g-2 align-items-start">
+            <div class="row g-3 align-items-start">
                 <div class="col-12 col-md-6">
-                      <h5 class="mb-2">Socials</h5>
+                    <h5 class="mb-2">Socials</h5>
                     <div class="d-flex gap-3">
                         <a class="social-link" href="https://www.facebook.com" title="Facebook">
                             <i class="bi bi-facebook"></i>
@@ -84,10 +85,10 @@
                 </div>
 
                 <div class="col-12 col-md-6">
-                      <h5 class="mb-2">Developer Info</h5>
+                                        <h5 class="mb-2">Developer Info</h5>
                     <p class="mb-1"><strong>Name:</strong> Alex Sanson</p>
                     <div class="d-flex gap-3">
-                         <a class="social-link" href="mailto:alex.sanson@example.com" title="Email">
+                                                <a class="social-link" href="mailto:alex.sanson@example.com" title="Email">
                             <i class="bi bi-envelope-fill"></i>
                         </a>
                         <a class="social-link" href="https://github.com/AlexSanson" title="GitHub">
@@ -99,7 +100,7 @@
                     </div>
                 </div>
             </div>
-              <hr class="border-secondary my-2">
+                        <hr class="border-secondary my-2">
             <p class="mb-0 text-center">&copy; {{ current_year }} Food Pantry. All rights reserved.</p>
         </div>
     </footer>

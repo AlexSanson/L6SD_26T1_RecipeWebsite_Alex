@@ -8,6 +8,7 @@ class Recipe(models.Model):
     ingredients = models.TextField()
     instructions = models.TextField()
     category = models.CharField(max_length=30)
+    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)
     uploaded = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

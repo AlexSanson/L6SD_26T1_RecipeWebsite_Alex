@@ -1,0 +1,41 @@
+{% extends "Main/base.html" %}
+{% block content %}
+<h2>Vegetarian Recipes</h2>
+<div class="row row-cols-1 row-cols-md-3 g-4">
+	{% for recipe in recipes %}
+	<div class="col">
+		<div class="card h-100">
+			{% if recipe.image_url %}
+			<img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;" loading="lazy">
+			{% else %}
+			<img src="https://placehold.co/800x600?text=No+Image" class="card-img-top" alt="No image available" style="height: 200px; object-fit: cover;" loading="lazy">
+			{% endif %}
+			<div class="card-body">
+				<h5 class="card-title">{{ recipe.title }}</h5>
+				<p class="card-text">{{ recipe.description }}</p>
+			</div>
+		</div>
+	</div>
+	{% empty %}
+	<p class="text-muted">No recipes yet.</p>
+	{% endfor %}
+</div>
+
+{% if recipes.paginator.num_pages > 1 %}
+<nav class="mt-4">
+	<ul class="pagination justify-content-center mb-0">
+		<li class="page-item {% if not recipes.has_previous %}disabled{% endif %}">
+			<a class="page-link" href="?page={% if recipes.has_previous %}{{ recipes.previous_page_number }}{% else %}1{% endif %}">Previous</a>
+		</li>
+		{% for num in recipes.paginator.page_range %}
+		<li class="page-item {% if recipes.number == num %}active{% endif %}">
+			<a class="page-link" href="?page={{ num }}">{{ num }}</a>
+		</li>
+		{% endfor %}
+		<li class="page-item {% if not recipes.has_next %}disabled{% endif %}">
+			<a class="page-link" href="?page={% if recipes.has_next %}{{ recipes.next_page_number }}{% else %}{{ recipes.paginator.num_pages }}{% endif %}">Next</a>
+		</li>
+	</ul>
+</nav>
+{% endif %}
+{% endblock %}

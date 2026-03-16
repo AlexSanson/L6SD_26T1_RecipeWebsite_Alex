@@ -38,13 +38,27 @@
                         <a class="nav-link {% if request.path == '/' %}active{% endif %}" href="{% url 'index' %}">Home</a>
                     </li>
                     <li class="nav-item dropdown">
-                        <a class="nav-link dropdown-toggle {% if request.path == '/recipes/breakfast/' or request.path == '/recipes/lunch/' or request.path == '/recipes/dinner/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle {% if request.path == '/recipes/daily/breakfast/' or request.path == '/recipes/daily/lunch/' or request.path == '/recipes/daily/dinner/' or request.path == '/recipes/daily/desserts/' or request.path == '/recipes/daily/drinks/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Daily Recipes
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if request.path == '/recipes/daily/breakfast/' %}active{% endif %}" href="{% url 'daily_breakfast' %}">Breakfast</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/daily/lunch/' %}active{% endif %}" href="{% url 'daily_lunch' %}">Lunch</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/daily/dinner/' %}active{% endif %}" href="{% url 'daily_dinner' %}">Dinner</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/daily/desserts/' %}active{% endif %}" href="{% url 'daily_desserts' %}">Desserts</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/daily/drinks/' %}active{% endif %}" href="{% url 'daily_drinks' %}">Drinks</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if request.path == '/recipes/breakfast/' or request.path == '/recipes/lunch/' or request.path == '/recipes/dinner/' or request.path == '/recipes/desserts/' or request.path == '/recipes/drinks/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Recipes
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item {% if request.path == '/recipes/breakfast/' %}active{% endif %}" href="{% url 'breakfast_recipes' %}">Breakfast</a></li>
                             <li><a class="dropdown-item {% if request.path == '/recipes/lunch/' %}active{% endif %}" href="{% url 'lunch_recipes' %}">Lunch</a></li>
                             <li><a class="dropdown-item {% if request.path == '/recipes/dinner/' %}active{% endif %}" href="{% url 'dinner_recipes' %}">Dinner</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/desserts/' %}active{% endif %}" href="{% url 'desserts_recipes' %}">Desserts</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/drinks/' %}active{% endif %}" href="{% url 'drinks_recipes' %}">Drinks</a></li>
                             <li><a class="dropdown-item {% if request.path == '/recipes/' %}active{% endif %}" href="{% url 'recipes' %}">All Recipes</a></li>
                         </ul>
                     </li>
@@ -53,6 +67,18 @@
                     </li>
                     <li class="nav-item">
                         <a class="nav-link {% if request.path == '/recipes/diet/' %}active{% endif %}" href="{% url 'diet_recipes' %}">Diet</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if request.path == '/recipes/keto/' or request.path == '/recipes/vegetarian/' or request.path == '/recipes/mothers-day/' or request.path == '/recipes/new-year/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Special
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item {% if request.path == '/recipes/keto/' %}active{% endif %}" href="{% url 'keto_recipes' %}">Keto</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/vegetarian/' %}active{% endif %}" href="{% url 'vegetarian_recipes' %}">Vegetarian</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/mothers-day/' %}active{% endif %}" href="{% url 'mothers_day_recipes' %}">Mother's Day</a></li>
+                            <li><a class="dropdown-item {% if request.path == '/recipes/new-year/' %}active{% endif %}" href="{% url 'new_year_recipes' %}">New Year</a></li>
+                        </ul>
                     </li>
                 </ul>
             </div>

@@ -8,6 +8,12 @@ class Recipe(models.Model):
         BREAKFAST = 'breakfast', 'Breakfast'
         LUNCH = 'lunch', 'Lunch'
         DINNER = 'dinner', 'Dinner'
+        DESSERTS = 'desserts', 'Desserts'
+        DRINKS = 'drinks', 'Drinks'
+        KETO = 'keto', 'Keto'
+        VEGETARIAN = 'vegetarian', 'Vegetarian'
+        MOTHERS_DAY = 'mothers-day', "Mother's Day"
+        NEW_YEAR = 'new-year', 'New Year'
 
     title = models.CharField(max_length=75)
     image_url = models.URLField(blank=True, null=True)

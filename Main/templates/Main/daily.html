@@ -1,0 +1,34 @@
+{% extends "Main/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+	<div>
+		<h2 class="mb-1">{{ page_title }}</h2>
+		<p class="text-muted mb-0">Three recipes picked for {{ daily_date|date:"F j, Y" }}.</p>
+	</div>
+</div>
+
+<div class="row row-cols-1 row-cols-md-3 g-4">
+	{% for recipe in recipes %}
+	<div class="col">
+		<div class="card h-100">
+			{% if recipe.image_url %}
+			<img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;" loading="lazy">
+			{% else %}
+			<img src="https://placehold.co/800x600?text=No+Image" class="card-img-top" alt="No image available" style="height: 200px; object-fit: cover;" loading="lazy">
+			{% endif %}
+			<div class="card-body">
+				<div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+					<h5 class="card-title mb-0">{{ recipe.title }}</h5>
+					<span class="badge text-bg-secondary text-capitalize">{{ recipe.category }}</span>
+				</div>
+				<p class="card-text mb-0">{{ recipe.description }}</p>
+			</div>
+		</div>
+	</div>
+	{% empty %}
+	<div class="col-12">
+		<p class="text-muted mb-0">No recipes yet.</p>
+	</div>
+	{% endfor %}
+</div>
+{% endblock %}

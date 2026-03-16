@@ -1,3 +1,5 @@
+import random
+
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
@@ -5,6 +7,7 @@ from django.core.paginator import Paginator
 from django.db.models import Q
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from .forms import SignUpForm, LoginForm
 from .models import Recipe, Review
@@ -46,22 +49,97 @@ def category_view(request, template, category):
     recipes = paginator.get_page(page_number)
     return render(request, template, {'recipes': recipes})
 
+
+def _daily_for_category(category_slug):
+    recipe_ids = list(Recipe.objects.filter(category__iexact=category_slug).order_by('id').values_list('id', flat=True))
+    sample_size = min(3, len(recipe_ids))
+    if sample_size == 0:
+        return []
+    selected_ids = random.Random(f"{timezone.localdate().isoformat()}-{category_slug}").sample(recipe_ids, sample_size)
+    recipe_map = Recipe.objects.in_bulk(selected_ids)
+    return [recipe_map[rid] for rid in selected_ids if rid in recipe_map]
+
+
+def daily_recipes(request):
+    recipe_ids = list(Recipe.objects.order_by('id').values_list('id', flat=True))
+    sample_size = min(3, len(recipe_ids))
+
+    if sample_size == 0:
+        recipes = []
+    else:
+        selected_ids = random.Random(timezone.localdate().isoformat()).sample(recipe_ids, sample_size)
+        recipe_map = Recipe.objects.in_bulk(selected_ids)
+        recipes = [recipe_map[recipe_id] for recipe_id in selected_ids if recipe_id in recipe_map]
+
+    return render(request, 'Main/daily.html', {'recipes': recipes, 'daily_date': timezone.localdate(), 'page_title': 'Daily Recipes'})
+
+
+def daily_breakfast(request):
+    return render(request, 'Main/daily.html', {'recipes': _daily_for_category('breakfast'), 'daily_date': timezone.localdate(), 'page_title': 'Daily Breakfast Recipes'})
+
+
+def daily_lunch(request):
+    return render(request, 'Main/daily.html', {'recipes': _daily_for_category('lunch'), 'daily_date': timezone.localdate(), 'page_title': 'Daily Lunch Recipes'})
+
+
+def daily_dinner(request):
+    return render(request, 'Main/daily.html', {'recipes': _daily_for_category('dinner'), 'daily_date': timezone.localdate(), 'page_title': 'Daily Dinner Recipes'})
+
+
+def daily_desserts(request):
+    return render(request, 'Main/daily.html', {'recipes': _daily_for_category('desserts'), 'daily_date': timezone.localdate(), 'page_title': 'Daily Desserts Recipes'})
+
+
+def daily_drinks(request):
+    return render(request, 'Main/daily.html', {'recipes': _daily_for_category('drinks'), 'daily_date': timezone.localdate(), 'page_title': 'Daily Drinks Recipes'})
+
 def all_recipes(request):
     recipe_list = Recipe.objects.all().order_by('-uploaded')
     paginator = Paginator(recipe_list, 15)
     page_number = request.GET.get('page')
     recipes = paginator.get_page(page_number)
     return render(request, 'Main/recipes.html', {'recipes': recipes})
+
 def health_recipes(request):
     return category_view(request, 'Main/health.html', 'health')
+
 def diet_recipes(request):
     return category_view(request, 'Main/diet.html', 'diet')
+
 def breakfast_recipes(request):
     return category_view(request, 'Main/breakfast.html', 'breakfast')
+
 def lunch_recipes(request):
     return category_view(request, 'Main/lunch.html', 'lunch')
+
 def dinner_recipes(request):
     return category_view(request, 'Main/dinner.html', 'dinner')
+
+
+def desserts_recipes(request):
+    return category_view(request, 'Main/desserts.html', 'desserts')
+
+
+def drinks_recipes(request):
+    return category_view(request, 'Main/drinks.html', 'drinks')
+
+
+def keto_recipes(request):
+    return category_view(request, 'Main/keto.html', 'keto')
+
+
+def vegetarian_recipes(request):
+    return category_view(request, 'Main/vegetarian.html', 'vegetarian')
+
+
+def mothers_day_recipes(request):
+    return category_view(request, 'Main/mothers_day.html', 'mothers-day')
+
+
+def new_year_recipes(request):
+    return category_view(request, 'Main/new_year.html', 'new-year')
+
+
 def login(request):
     if request.user.is_authenticated:
         return redirect("index")

@@ -2,13 +2,20 @@ from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
 class Recipe(models.Model):
+    class Category(models.TextChoices):
+        HEALTH = 'health', 'Health'
+        DIET = 'diet', 'Diet'
+        BREAKFAST = 'breakfast', 'Breakfast'
+        LUNCH = 'lunch', 'Lunch'
+        DINNER = 'dinner', 'Dinner'
+
     title = models.CharField(max_length=75)
     image_url = models.URLField(blank=True, null=True)
     description = models.TextField()
     ingredients = models.TextField()
     instructions = models.TextField()
-    category = models.CharField(max_length=30)
-    author = models.ForeignKey('auth.User', on_delete=models.CASCADE)
+    category = models.CharField(max_length=30, choices=Category.choices)
+    author = models.ForeignKey('auth.User', on_delete=models.CASCADE, blank=True, null=True)
     uploaded = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):

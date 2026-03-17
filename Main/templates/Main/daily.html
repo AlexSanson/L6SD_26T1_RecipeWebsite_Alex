@@ -10,20 +10,22 @@
 <div class="row row-cols-1 row-cols-md-3 g-4">
 	{% for recipe in recipes %}
 	<div class="col">
-		<div class="card h-100">
-			{% if recipe.image_url %}
-			<img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;" loading="lazy">
-			{% else %}
-			<img src="https://placehold.co/800x600?text=No+Image" class="card-img-top" alt="No image available" style="height: 200px; object-fit: cover;" loading="lazy">
-			{% endif %}
-			<div class="card-body">
-				<div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-					<h5 class="card-title mb-0">{{ recipe.title }}</h5>
-					<span class="badge text-bg-secondary text-capitalize">{{ recipe.category }}</span>
+		<a href="{% url 'recipe_detail' recipe.id %}" class="text-decoration-none text-reset">
+			<div class="card h-100 hover-shadow">
+				{% if recipe.image_url %}
+				<img src="{{ recipe.image_url }}" class="card-img-top" alt="{{ recipe.title }}" style="height: 200px; object-fit: cover;" loading="lazy">
+				{% else %}
+				<img src="https://placehold.co/800x600?text=No+Image" class="card-img-top" alt="No image available" style="height: 200px; object-fit: cover;" loading="lazy">
+				{% endif %}
+				<div class="card-body">
+					<div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+						<h5 class="card-title mb-0">{{ recipe.title }}</h5>
+						<span class="badge text-bg-secondary text-capitalize">{{ recipe.category }}</span>
+					</div>
+					<p class="card-text mb-0">{{ recipe.description }}</p>
 				</div>
-				<p class="card-text mb-0">{{ recipe.description }}</p>
 			</div>
-		</div>
+		</a>
 	</div>
 	{% empty %}
 	<div class="col-12">

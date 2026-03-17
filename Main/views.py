@@ -1,16 +1,44 @@
 import random
 
+
 from django.contrib.auth import login as auth_login
 from django.contrib.auth import logout as auth_logout
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
-from django.db.models import Q
+from django.db.models import Q, Avg
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
-from .forms import SignUpForm, LoginForm
+from .forms import SignUpForm, LoginForm, ReviewForm
 from .models import Recipe, Review
+
+def recipe_detail(request, recipe_id):
+    recipe = get_object_or_404(Recipe, id=recipe_id)
+    reviews = recipe.reviews.select_related('user').order_by('-created_at')
+    avg_rating = reviews.aggregate(avg=Avg('rating'))['avg']
+    review_form = None
+    review_submitted = False
+
+    if request.user.is_authenticated:
+        if request.method == "POST":
+            review_form = ReviewForm(request.POST)
+            if review_form.is_valid():
+                review = review_form.save(commit=False)
+                review.recipe = recipe
+                review.user = request.user
+                review.save()
+                review_submitted = True
+        else:
+            review_form = ReviewForm()
+
+    return render(request, 'Main/recipe_detail.html', {
+        'recipe': recipe,
+        'reviews': reviews,
+        'avg_rating': avg_rating,
+        'review_form': review_form,
+        'review_submitted': review_submitted,
+    })
 
 def test(request): # HTML Test view
     return render(request, 'Main/test.html', {'items': range(100)})

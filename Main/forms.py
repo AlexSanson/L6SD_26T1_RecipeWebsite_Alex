@@ -1,7 +1,9 @@
+
 from django import forms
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from .models import Review
 
 
 def NotUsed(email):
@@ -65,3 +67,9 @@ class SignUpForm(UserCreationForm):
         if commit:
             user.save()
         return user
+
+
+class ReviewForm(forms.ModelForm):
+    class Meta:
+        model = Review
+        fields = ["rating", "comment"]

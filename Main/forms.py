@@ -3,7 +3,7 @@ from django import forms
 from django.contrib.auth import authenticate, get_user_model
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
-from .models import Review
+from .models import Review, Recipe
 
 
 def NotUsed(email):
@@ -73,3 +73,14 @@ class ReviewForm(forms.ModelForm):
     class Meta:
         model = Review
         fields = ["rating", "comment"]
+
+
+class RecipeForm(forms.ModelForm):
+    class Meta:
+        model = Recipe
+        fields = ['title', 'image_url', 'description', 'ingredients', 'instructions', 'category']
+        widgets = {
+            'description': forms.Textarea(attrs={'rows': 4}),
+            'ingredients': forms.Textarea(attrs={'rows': 6, 'placeholder': 'Enter each ingredient on a new line'}),
+            'instructions': forms.Textarea(attrs={'rows': 8, 'placeholder': 'Enter step-by-step instructions'}),
+        }

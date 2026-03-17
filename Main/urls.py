@@ -29,4 +29,8 @@ urlpatterns = [
      path('login/', views.login, name='login'),
      path('signup/', views.signup, name='signup'),
      path('logout/', views.logout, name='logout'),
+     path('recipes/create/', views.create_recipe, name='create_recipe'),
+     path('recipes/<int:recipe_id>/edit/', views.edit_recipe, name='edit_recipe'),
+     path('recipes/<int:recipe_id>/delete/', views.delete_recipe, name='delete_recipe'),
+     path('my-recipes/', views.my_recipes, name='my_recipes'),
  ]

@@ -21,6 +21,8 @@
                             {% if user.is_staff %}
                                 <a class="top-link" href="/admin/">Admin</a>
                             {% endif %}
+                            <a class="top-link" href="{% url 'my_recipes' %}">My Recipes</a>
+                            <a class="top-link" href="{% url 'create_recipe' %}">Add Recipe</a>
                             <a class="top-link" href="{% url 'logout' %}">Logout</a>
                         {% else %}
                             <a class="top-link" href="{% url 'login' %}">Login</a>

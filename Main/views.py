@@ -10,7 +10,7 @@ from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
-from .forms import SignUpForm, LoginForm, ReviewForm
+from .forms import SignUpForm, LoginForm, ReviewForm, RecipeForm
 from .models import Recipe, Review
 
 def recipe_detail(request, recipe_id):
@@ -200,4 +200,46 @@ def signup(request):
 def logout(request):
     auth_logout(request)
     return redirect("index")
+
+
+@login_required
+def create_recipe(request):
+    if request.method == 'POST':
+        form = RecipeForm(request.POST)
+        if form.is_valid():
+            recipe = form.save(commit=False)
+            recipe.author = request.user
+            recipe.save()
+            return redirect('recipe_detail', recipe_id=recipe.id)
+    else:
+        form = RecipeForm()
+    return render(request, 'Main/create_recipe.html', {'form': form})
+
+
+@login_required
+def edit_recipe(request, recipe_id):
+    recipe = get_object_or_404(Recipe, id=recipe_id, author=request.user)
+    if request.method == 'POST':
+        form = RecipeForm(request.POST, instance=recipe)
+        if form.is_valid():
+            form.save()
+            return redirect('recipe_detail', recipe_id=recipe.id)
+    else:
+        form = RecipeForm(instance=recipe)
+    return render(request, 'Main/edit_recipe.html', {'form': form, 'recipe': recipe})
+
+
+@login_required
+def delete_recipe(request, recipe_id):
+    recipe = get_object_or_404(Recipe, id=recipe_id, author=request.user)
+    if request.method == 'POST':
+        recipe.delete()
+        return redirect('index')
+    return render(request, 'Main/delete_recipe.html', {'recipe': recipe})
+
+
+@login_required
+def my_recipes(request):
+    recipes = Recipe.objects.filter(author=request.user).order_by('-uploaded')
+    return render(request, 'Main/my_recipes.html', {'recipes': recipes})
 

@@ -34,7 +34,7 @@ class Recipe(models.Model):
             return 'Admin'
         if self.author.first_name or self.author.last_name:
             return f"{self.author.first_name} {self.author.last_name}".strip()
-        return self.author.username
+        return 'Error'
     
 class Review(models.Model):
     RATING_CHOICES = [(i, str(i)) for i in range(1, 6)]
@@ -50,6 +50,13 @@ class Review(models.Model):
 
     class Meta:
         unique_together = ('recipe', 'user')
+
+    @property
+    def display_author(self):
+        """Return the user's first and last name, or username if names not set."""
+        if self.user.first_name or self.user.last_name:
+            return f"{self.user.first_name} {self.user.last_name}".strip()
+        return self.user.username
 
     def __str__(self):
         return f"{self.user.username} - {self.recipe.title} ({self.rating}/5)"

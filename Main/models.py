@@ -27,6 +27,15 @@ class Recipe(models.Model):
     def __str__(self):
         return self.title
     
+    @property
+    def display_author(self):
+        """Return the author's first and last name, or username if names not set, or 'Admin' if no author."""
+        if not self.author:
+            return 'Admin'
+        if self.author.first_name or self.author.last_name:
+            return f"{self.author.first_name} {self.author.last_name}".strip()
+        return self.author.username
+    
 class Review(models.Model):
     RATING_CHOICES = [(i, str(i)) for i in range(1, 6)]
 
@@ -38,6 +47,9 @@ class Review(models.Model):
     )
     comment = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        unique_together = ('recipe', 'user')
 
     def __str__(self):
         return f"{self.user.username} - {self.recipe.title} ({self.rating}/5)"

@@ -19,18 +19,35 @@ def recipe_detail(request, recipe_id):
     avg_rating = reviews.aggregate(avg=Avg('rating'))['avg']
     review_form = None
     review_submitted = False
+    user_review = None
 
     if request.user.is_authenticated:
+        # Check if user already has a review for this recipe
+        user_review = recipe.reviews.filter(user=request.user).first()
+        
         if request.method == "POST":
             review_form = ReviewForm(request.POST)
             if review_form.is_valid():
-                review = review_form.save(commit=False)
-                review.recipe = recipe
-                review.user = request.user
-                review.save()
+                if user_review:
+                    # Update existing review
+                    user_review.rating = review_form.cleaned_data['rating']
+                    user_review.comment = review_form.cleaned_data['comment']
+                    user_review.save()
+                else:
+                    # Create new review
+                    review = review_form.save(commit=False)
+                    review.recipe = recipe
+                    review.user = request.user
+                    review.save()
                 review_submitted = True
+                # Refresh user_review after save
+                user_review = recipe.reviews.filter(user=request.user).first()
         else:
-            review_form = ReviewForm()
+            if user_review:
+                # Pre-fill form with existing review
+                review_form = ReviewForm(initial={'rating': user_review.rating, 'comment': user_review.comment})
+            else:
+                review_form = ReviewForm()
 
     return render(request, 'Main/recipe_detail.html', {
         'recipe': recipe,
@@ -38,6 +55,7 @@ def recipe_detail(request, recipe_id):
         'avg_rating': avg_rating,
         'review_form': review_form,
         'review_submitted': review_submitted,
+        'user_review': user_review,
     })
 
 def test(request): # HTML Test view
@@ -218,7 +236,11 @@ def create_recipe(request):
 
 @login_required
 def edit_recipe(request, recipe_id):
-    recipe = get_object_or_404(Recipe, id=recipe_id, author=request.user)
+    recipe = get_object_or_404(Recipe, id=recipe_id)
+    # Allow editing if user is the author or if user is admin and recipe has no author
+    if recipe.author != request.user and not (request.user.is_staff and recipe.author is None):
+        return redirect('recipe_detail', recipe_id=recipe.id)
+    
     if request.method == 'POST':
         form = RecipeForm(request.POST, instance=recipe)
         if form.is_valid():
@@ -231,7 +253,11 @@ def edit_recipe(request, recipe_id):
 
 @login_required
 def delete_recipe(request, recipe_id):
-    recipe = get_object_or_404(Recipe, id=recipe_id, author=request.user)
+    recipe = get_object_or_404(Recipe, id=recipe_id)
+    # Allow deletion if user is the author or if user is admin and recipe has no author
+    if recipe.author != request.user and not (request.user.is_staff and recipe.author is None):
+        return redirect('recipe_detail', recipe_id=recipe.id)
+    
     if request.method == 'POST':
         recipe.delete()
         return redirect('index')
@@ -242,4 +268,44 @@ def delete_recipe(request, recipe_id):
 def my_recipes(request):
     recipes = Recipe.objects.filter(author=request.user).order_by('-uploaded')
     return render(request, 'Main/my_recipes.html', {'recipes': recipes})
+
+
+@login_required
+def edit_review(request, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    # Only the review owner can edit
+    if review.user != request.user:
+        return redirect('recipe_detail', recipe_id=review.recipe.id)
+    
+    if request.method == 'POST':
+        form = ReviewForm(request.POST, instance=review)
+        if form.is_valid():
+            form.save()
+            return redirect('recipe_detail', recipe_id=review.recipe.id)
+    else:
+        form = ReviewForm(instance=review)
+    
+    return render(request, 'Main/edit_review.html', {
+        'form': form,
+        'review': review,
+        'recipe': review.recipe,
+    })
+
+
+@login_required
+def delete_review(request, review_id):
+    review = get_object_or_404(Review, id=review_id)
+    # Only the review owner or admins can delete
+    if review.user != request.user and not request.user.is_staff:
+        return redirect('recipe_detail', recipe_id=review.recipe.id)
+    
+    recipe_id = review.recipe.id
+    if request.method == 'POST':
+        review.delete()
+        return redirect('recipe_detail', recipe_id=recipe_id)
+    
+    return render(request, 'Main/delete_review.html', {
+        'review': review,
+        'recipe': review.recipe,
+    })
 

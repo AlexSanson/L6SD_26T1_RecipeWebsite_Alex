@@ -17,7 +17,7 @@ Ensure that the terminal is running within the project folder (./L6SD_26T1_Recip
 > Password: charged
 
 **Default user(s)**
-> Email: user @gmail.com
+> Email: <p>user@gmail.com</p>
 >
 > Password: Password!234
 

@@ -11,19 +11,19 @@ Ensure that the terminal is running within the project folder (./L6SD_26T1_Recip
 ## Existing user logins:
 
 **Admin user(s)**
-> Email: charged [at] gmail.com
+> Email: `charged@gmail.com`
 >
 > Password: charged
 
 **Default user(s)**
-> Email: user [at] gmail.com
+> Email: `user@gmail.com`
 >
 > Password: Password!234
 
-> Email: user1 [at] gmail.com
+> Email: `user1@gmail.com`
 >
 > Password: Password!234
 
-> Email: user2 [at] gmail.com
+> Email: `user2@gmail.com`
 >
 > Password: Password!234

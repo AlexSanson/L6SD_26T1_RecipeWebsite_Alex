@@ -1,7 +1,7 @@
 
 from django import forms
 from django.contrib.auth import authenticate, get_user_model
-from django.contrib.auth.forms import UserCreationForm
+from django.contrib.auth.forms import UserCreationForm, PasswordResetForm, SetPasswordForm
 from django.contrib.auth.models import User
 from .models import Review, Recipe
 
@@ -84,3 +84,20 @@ class RecipeForm(forms.ModelForm):
             'ingredients': forms.Textarea(attrs={'rows': 6, 'placeholder': 'Enter each ingredient on a new line'}),
             'instructions': forms.Textarea(attrs={'rows': 8, 'placeholder': 'Enter step-by-step instructions'}),
         }
+
+
+class PasswordResetEmailForm(PasswordResetForm):
+    """Custom password reset form that uses email to find user."""
+    email = forms.EmailField(label="Email", max_length=254)
+
+    def clean_email(self):
+        email = self.cleaned_data.get('email').strip().lower()
+        if not User.objects.filter(email__iexact=email).exists():
+            raise forms.ValidationError("No user found with this email address.")
+        return email
+
+    def save(self, *args, **kwargs):
+        """Override to use lowercase email."""
+        email = self.cleaned_data['email'].strip().lower()
+        self.cleaned_data['email'] = email
+        return super().save(*args, **kwargs)

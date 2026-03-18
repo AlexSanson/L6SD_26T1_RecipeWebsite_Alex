@@ -53,14 +53,14 @@
 
                         <div class="card-body d-flex flex-column">
                             <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
-                                <h3 class="h5 card-title mb-0">{{ review.recipe.title }}</h3>
+                                <h3 class="h5 card-title mb-0"><a href="{% url 'recipe_detail' review.recipe.id %}" class="stretched-link text-dark text-decoration-none">{{ review.recipe.title }}</a></h3>
                                 <span class="badge text-bg-warning text-dark">
                                     <i class="bi bi-star-fill me-1"></i>{{ review.rating }}/5
                                 </span>
                             </div>
                             <p class="card-text text-secondary mb-3">{{ review.comment|truncatechars:120 }}</p>
                             <div class="mt-auto pt-2 border-top small text-secondary d-flex justify-content-between">
-                                <span>{{ review.user.username }}</span>
+                                <span>{{ review.display_author }}</span>
                                 <span>{{ review.created_at|date:"M d, Y" }}</span>
                             </div>
                         </div>

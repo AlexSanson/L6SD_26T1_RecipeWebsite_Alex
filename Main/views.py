@@ -9,8 +9,10 @@ from django.db.models import Q, Avg
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
+from django.contrib.auth.tokens import default_token_generator
+from django.contrib.auth.models import User
 
-from .forms import SignUpForm, LoginForm, ReviewForm, RecipeForm
+from .forms import SignUpForm, LoginForm, ReviewForm, RecipeForm, PasswordResetEmailForm
 from .models import Recipe, Review
 
 def recipe_detail(request, recipe_id):
@@ -308,4 +310,54 @@ def delete_review(request, review_id):
         'review': review,
         'recipe': review.recipe,
     })
+
+
+def password_reset(request, uidb36=None, token=None):
+    """Unified password reset page - handles both email submission and password reset."""
+    if request.user.is_authenticated:
+        return redirect('index')
+    
+    context = {'step': 'email'}  # Step 1: email entry
+    
+    # Step 2: Reset password with token
+    if uidb36 and token:
+        try:
+            user = User.objects.get(pk=uidb36)
+        except User.DoesNotExist:
+            return render(request, 'Main/password_reset.html', {'error': 'Invalid reset link'})
+        
+        if not default_token_generator.check_token(user, token):
+            return render(request, 'Main/password_reset.html', {'error': 'This reset link has expired'})
+        
+        context['step'] = 'reset'
+        context['uidb36'] = uidb36
+        context['token'] = token
+        
+        if request.method == 'POST':
+            from django.contrib.auth.forms import SetPasswordForm
+            form = SetPasswordForm(user, request.POST)
+            if form.is_valid():
+                form.save()
+                context['step'] = 'complete'
+                context['form'] = None
+            else:
+                context['form'] = form
+        else:
+            from django.contrib.auth.forms import SetPasswordForm
+            context['form'] = SetPasswordForm(user)
+    
+    # Step 1: Email submission
+    elif request.method == 'POST':
+        form = PasswordResetEmailForm(request.POST)
+        if form.is_valid():
+            email = form.cleaned_data['email'].strip().lower()
+            user = User.objects.get(email__iexact=email)
+            token = default_token_generator.make_token(user)
+            # Redirect to password reset with token
+            return redirect('password_reset_token', uidb36=user.pk, token=token)
+        context['form'] = form
+    else:
+        context['form'] = PasswordResetEmailForm()
+    
+    return render(request, 'Main/password_reset.html', context)
 

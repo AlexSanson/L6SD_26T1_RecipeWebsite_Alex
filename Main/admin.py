@@ -72,7 +72,7 @@ except admin.sites.NotRegistered:
 	pass
 
 
-admin.site.login_form = EmailAdminAuthenticationForm
+# admin.site.login_form = EmailAdminAuthenticationForm
 
 
 @admin.register(User)

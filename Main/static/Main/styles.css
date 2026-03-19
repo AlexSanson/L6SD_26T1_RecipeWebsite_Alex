@@ -106,7 +106,18 @@
     min-height: 420px;
 }
 
+.recipe-image {
+    display: block !important;
+    max-width: 100px !important;
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+}
+
 @media (max-width: 576px) {
+    .recipe-image {
+        max-width: 100% !important;
+    }
     .logo {
         height: 52px;
     }
@@ -118,5 +129,10 @@
     .top-actions {
         width: 100%;
         justify-content: flex-start;
+    }
+
+    .recipe-detail-image {
+        max-width: 100%;
+        max-height: 400px;
     }
 }

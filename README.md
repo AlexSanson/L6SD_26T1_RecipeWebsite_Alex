@@ -4,7 +4,7 @@
 - Type python manage.py runserver
 - Open http link sent by the console
 
-If running python manage.py runserver did not work then open .venv/Scripts and run activate.bat and try again
+If running python manage.py runserver did not work then open .venv/Scripts and run activate.bat then try again
 
 Ensure that the terminal is running within the project folder (./L6SD_26T1_RecipeWebsite_Alex)
 

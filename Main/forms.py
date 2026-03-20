@@ -73,6 +73,20 @@ class ReviewForm(forms.ModelForm):
     class Meta:
         model = Review
         fields = ["rating", "comment"]
+        widgets = {
+            'rating': forms.Select(attrs={'class': 'form-select'}),
+            'comment': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'maxlength': '100',
+                'placeholder': 'Write your review (max 100 characters)',
+                'style': 'resize: none;'
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['comment'].max_length = 100
 
 
 class RecipeForm(forms.ModelForm):
@@ -80,9 +94,12 @@ class RecipeForm(forms.ModelForm):
         model = Recipe
         fields = ['title', 'image_url', 'description', 'ingredients', 'instructions', 'category']
         widgets = {
-            'description': forms.Textarea(attrs={'rows': 4}),
-            'ingredients': forms.Textarea(attrs={'rows': 6, 'placeholder': 'Enter each ingredient on a new line'}),
-            'instructions': forms.Textarea(attrs={'rows': 8, 'placeholder': 'Enter step-by-step instructions'}),
+            'title': forms.TextInput(attrs={'class': 'form-control'}),
+            'image_url': forms.URLInput(attrs={'class': 'form-control'}),
+            'description': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+            'ingredients': forms.Textarea(attrs={'class': 'form-control', 'rows': 6, 'placeholder': 'Enter each ingredient on a new line'}),
+            'instructions': forms.Textarea(attrs={'class': 'form-control', 'rows': 8, 'placeholder': 'Enter step-by-step instructions'}),
+            'category': forms.Select(attrs={'class': 'form-select'}, choices=Recipe.Category.choices),
         }
 
 

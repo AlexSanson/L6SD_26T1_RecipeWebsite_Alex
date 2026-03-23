@@ -32,3 +32,4 @@ Packages should be included within the virtual environment and no install should
 > Email: `user2@gmail.com`
 >
 > Password: `Password!234`
+

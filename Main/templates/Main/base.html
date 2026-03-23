@@ -74,7 +74,7 @@
                     {% endcomment %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle {% if request.path == '/recipes/keto/' or request.path == '/recipes/vegetarian/' or request.path == '/recipes/mothers-day/' or request.path == '/recipes/new-year/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                            Special
+                            Holiday
                         </a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item {% if request.path == '/recipes/keto/' %}active{% endif %}" href="{% url 'keto_recipes' %}">Keto</a></li>

@@ -65,11 +65,13 @@
                         </ul>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link {% if request.path == '/recipes/health/' %}active{% endif %}" href="{% url 'health_recipes' %}">Health</a>
+                        <a class="nav-link {% if request.path == '/recipes/health/' %}active{% endif %}" href="{% url 'health_recipes' %}">Health & Diet</a>
                     </li>
+                    {% Comment %}
                     <li class="nav-item">
                         <a class="nav-link {% if request.path == '/recipes/diet/' %}active{% endif %}" href="{% url 'diet_recipes' %}">Diet</a>
                     </li>
+                    {% endcomment %}
                     <li class="nav-item dropdown">
                         <a class="nav-link dropdown-toggle {% if request.path == '/recipes/keto/' or request.path == '/recipes/vegetarian/' or request.path == '/recipes/mothers-day/' or request.path == '/recipes/new-year/' %}active{% endif %}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             Special

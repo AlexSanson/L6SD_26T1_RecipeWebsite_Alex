@@ -8,6 +8,11 @@ If running python manage.py runserver did not work then open .venv/Scripts and r
 
 Ensure that the terminal is running within the project folder (./L6SD_26T1_RecipeWebsite_Alex)
 
+## Packages
+Packages should be included within the virtual environment and no install should be needed
+
+- Django
+
 ## Existing user logins:
 
 **Admin user(s)**

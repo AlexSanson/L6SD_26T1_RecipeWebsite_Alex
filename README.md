@@ -1,5 +1,5 @@
 ## How to run:
-- Open the folder in Visual Stuio Code
+- Open the folder in Visual Studio Code
 - Open new terminal (Ctrl + Shift + `)
 - Type python manage.py runserver
 - Open http link sent by the console
